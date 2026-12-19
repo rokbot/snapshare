@@ -34,6 +34,11 @@ spec:
           labelSelector:
             matchLabels:
               app: snapshare
+          # Count only pods from this ReplicaSet. Without this, old pods still
+          # terminating during a rollout skew the spread calculation and both
+          # new pods can land in the same zone.
+          matchLabelKeys:
+            - pod-template-hash
       containers:
         - name: snapshare
           image: IMAGE_PLACEHOLDER

@@ -26,9 +26,10 @@ spec:
         - name: ghcr-pull-secret
       topologySpreadConstraints:
         - maxSkew: 1
-          topologyKey: kubernetes.io/hostname
-          # Enforce spread across worker nodes: with 2 replicas and a tainted
-          # control-plane, the second pod must land on a different worker.
+          # Only workers carry this label; cp-1 is tainted and has no zone,
+          # so it must not count as an empty spread domain.
+          topologyKey: topology.kubernetes.io/zone
+          # With 2 replicas, this forces one pod in zone-a and one in zone-b.
           whenUnsatisfiable: DoNotSchedule
           labelSelector:
             matchLabels:

@@ -147,6 +147,14 @@ jobs:
           # Namespace already exists; patching it is forbidden for this RBAC user.
           kubectl apply -f k8s/namespace.yaml || echo "Namespace apply skipped (already managed)"
 
+      - name: Verify GHCR PAT can pull the image
+        env:
+          GHCR_PAT: ${{ secrets.GHCR_PAT }}
+        run: |
+          # Fails here with a clear error instead of leaving pods in ImagePullBackOff.
+          echo "$GHCR_PAT" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+          docker pull "$IMAGE:$IMAGE_TAG"
+
       - name: Ensure GHCR image pull secret
         env:
           GHCR_PAT: ${{ secrets.GHCR_PAT }}

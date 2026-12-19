@@ -152,6 +152,10 @@ jobs:
         env:
           GHCR_PAT: ${{ secrets.GHCR_PAT }}
         run: |
+          if [ -z "${GHCR_PAT}" ]; then
+            echo "GHCR_PAT secret is empty (needs read:packages)" >&2
+            exit 1
+          fi
           # Fails here with a clear error instead of leaving pods in ImagePullBackOff.
           echo "$GHCR_PAT" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
           docker pull "$IMAGE:$IMAGE_TAG"

@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: snapshare
+  namespace: roderick-snapshare
+  labels:
+    app: snapshare
+spec:
+  ingressClassName: traefik
+  rules:
+    # Rendered by the deploy job from the SNAPSHARE_HOST repository variable.
+    - host: __SNAPSHARE_HOST__
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: snapshare
+                port:
+                  name: http

@@ -1,0 +1,12 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: snapshare
+  namespace: roderick-snapshare
+  labels:
+    app: snapshare
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: snapshare

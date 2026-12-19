@@ -111,7 +111,8 @@ jobs:
       IMAGE_TAG: ${{ github.sha }}
       # Non-secret repository variable: the public hostname of the app.
       SNAPSHARE_HOST: ${{ vars.SNAPSHARE_HOST }}
-      GHCR_USER: ${{ github.actor }}
+      # Override when the PAT belongs to a different account than the actor.
+      GHCR_USER: ${{ vars.GHCR_USER || github.actor }}
     steps:
       - uses: actions/checkout@v7
 

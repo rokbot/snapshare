@@ -27,7 +27,9 @@ spec:
       topologySpreadConstraints:
         - maxSkew: 1
           topologyKey: kubernetes.io/hostname
-          whenUnsatisfiable: ScheduleAnyway
+          # Enforce spread across worker nodes: with 2 replicas and a tainted
+          # control-plane, the second pod must land on a different worker.
+          whenUnsatisfiable: DoNotSchedule
           labelSelector:
             matchLabels:
               app: snapshare
